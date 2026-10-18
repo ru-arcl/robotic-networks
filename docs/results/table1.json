@@ -1,0 +1,349 @@
+{
+ "meta": {
+  "experiment": "table1",
+  "paper": "Table I",
+  "mode": "full",
+  "command": "python scripts/reproduce.py --full --only table1",
+  "settings": {
+   "trials": 1000
+  },
+  "runtime_s": 108.8,
+  "date": "2026-10-17",
+  "workers": 24,
+  "python": "3.11.6",
+  "numpy": "2.4.3",
+  "scipy": "1.17.1",
+  "cpu": "Intel(R) Core(TM) i9-14900KF"
+ },
+ "results": {
+  "seed": 1,
+  "trials": 1000,
+  "columns": {
+   "eq4": "eq. (4) (Penrose), larger root, rounded up",
+   "eq7": "eq. (7) with eps = 1 - prob, rounded up",
+   "eq7_side_r": "ceil(1/r)^2 log(ceil(1/r)^2 / (1 - prob)), rounded up: eq. (7) with squares of side r"
+  },
+  "rows": [
+   {
+    "prob": 0.1,
+    "r_comm": 0.2,
+    "eq4": {
+     "n": 15,
+     "connected": 0.0
+    },
+    "eq7": {
+     "n": 731,
+     "connected": 1.0
+    },
+    "eq7_side_r": {
+     "n": 84,
+     "connected": 0.837
+    }
+   },
+   {
+    "prob": 0.1,
+    "r_comm": 0.1,
+    "eq4": {
+     "n": 128,
+     "connected": 0.0
+    },
+    "eq7": {
+     "n": 3374,
+     "connected": 1.0
+    },
+    "eq7_side_r": {
+     "n": 472,
+     "connected": 0.958
+    }
+   },
+   {
+    "prob": 0.1,
+    "r_comm": 0.05,
+    "eq4": {
+     "n": 734,
+     "connected": 0.0
+    },
+    "eq7": {
+     "n": 15631,
+     "connected": 1.0
+    },
+    "eq7_side_r": {
+     "n": 2439,
+     "connected": 0.989
+    }
+   },
+   {
+    "prob": 0.1,
+    "r_comm": 0.02,
+    "eq4": {
+     "n": 6298,
+     "connected": 0.001
+    },
+    "eq7": {
+     "n": 119700,
+     "connected": 1.0
+    },
+    "eq7_side_r": {
+     "n": 19824,
+     "connected": 0.998
+    }
+   },
+   {
+    "prob": 0.1,
+    "r_comm": 0.01,
+    "eq4": {
+     "n": 30179,
+     "connected": 0.001
+    },
+    "eq7": {
+     "n": 548357,
+     "connected": 1.0
+    },
+    "eq7_side_r": {
+     "n": 93158,
+     "connected": 1.0
+    }
+   },
+   {
+    "prob": 0.5,
+    "r_comm": 0.2,
+    "eq4": {
+     "n": 30,
+     "connected": 0.004
+    },
+    "eq7": {
+     "n": 816,
+     "connected": 1.0
+    },
+    "eq7_side_r": {
+     "n": 98,
+     "connected": 0.911
+    }
+   },
+   {
+    "prob": 0.5,
+    "r_comm": 0.1,
+    "eq4": {
+     "n": 177,
+     "connected": 0.007
+    },
+    "eq7": {
+     "n": 3685,
+     "connected": 1.0
+    },
+    "eq7_side_r": {
+     "n": 530,
+     "connected": 0.978
+    }
+   },
+   {
+    "prob": 0.5,
+    "r_comm": 0.05,
+    "eq4": {
+     "n": 915,
+     "connected": 0.017
+    },
+    "eq7": {
+     "n": 16821,
+     "connected": 1.0
+    },
+    "eq7_side_r": {
+     "n": 2674,
+     "connected": 0.995
+    }
+   },
+   {
+    "prob": 0.5,
+    "r_comm": 0.02,
+    "eq4": {
+     "n": 7380,
+     "connected": 0.063
+    },
+    "eq7": {
+     "n": 127073,
+     "connected": 1.0
+    },
+    "eq7_side_r": {
+     "n": 21293,
+     "connected": 0.999
+    }
+   },
+   {
+    "prob": 0.5,
+    "r_comm": 0.01,
+    "eq4": {
+     "n": 34419,
+     "connected": 0.08
+    },
+    "eq7": {
+     "n": 577849,
+     "connected": 1.0
+    },
+    "eq7_side_r": {
+     "n": 99035,
+     "connected": 1.0
+    }
+   },
+   {
+    "prob": 0.9,
+    "r_comm": 0.2,
+    "eq4": {
+     "n": 49,
+     "connected": 0.208
+    },
+    "eq7": {
+     "n": 1048,
+     "connected": 1.0
+    },
+    "eq7_side_r": {
+     "n": 139,
+     "connected": 0.987
+    }
+   },
+   {
+    "prob": 0.9,
+    "r_comm": 0.1,
+    "eq4": {
+     "n": 248,
+     "connected": 0.34
+    },
+    "eq7": {
+     "n": 4536,
+     "connected": 1.0
+    },
+    "eq7_side_r": {
+     "n": 691,
+     "connected": 0.999
+    }
+   },
+   {
+    "prob": 0.9,
+    "r_comm": 0.05,
+    "eq4": {
+     "n": 1188,
+     "connected": 0.416
+    },
+    "eq7": {
+     "n": 20080,
+     "connected": 1.0
+    },
+    "eq7_side_r": {
+     "n": 3318,
+     "connected": 0.999
+    }
+   },
+   {
+    "prob": 0.9,
+    "r_comm": 0.02,
+    "eq4": {
+     "n": 9040,
+     "connected": 0.462
+    },
+    "eq7": {
+     "n": 147262,
+     "connected": 1.0
+    },
+    "eq7_side_r": {
+     "n": 25317,
+     "connected": 0.999
+    }
+   },
+   {
+    "prob": 0.9,
+    "r_comm": 0.01,
+    "eq4": {
+     "n": 40970,
+     "connected": 0.508
+    },
+    "eq7": {
+     "n": 658605,
+     "connected": 1.0
+    },
+    "eq7_side_r": {
+     "n": 115130,
+     "connected": 1.0
+    }
+   },
+   {
+    "prob": 0.99,
+    "r_comm": 0.2,
+    "eq4": {
+     "n": 71,
+     "connected": 0.678
+    },
+    "eq7": {
+     "n": 1379,
+     "connected": 1.0
+    },
+    "eq7_side_r": {
+     "n": 196,
+     "connected": 0.999
+    }
+   },
+   {
+    "prob": 0.99,
+    "r_comm": 0.1,
+    "eq4": {
+     "n": 332,
+     "connected": 0.756
+    },
+    "eq7": {
+     "n": 5754,
+     "connected": 1.0
+    },
+    "eq7_side_r": {
+     "n": 922,
+     "connected": 1.0
+    }
+   },
+   {
+    "prob": 0.99,
+    "r_comm": 0.05,
+    "eq4": {
+     "n": 1519,
+     "connected": 0.816
+    },
+    "eq7": {
+     "n": 24743,
+     "connected": 1.0
+    },
+    "eq7_side_r": {
+     "n": 4239,
+     "connected": 1.0
+    }
+   },
+   {
+    "prob": 0.99,
+    "r_comm": 0.02,
+    "eq4": {
+     "n": 11072,
+     "connected": 0.812
+    },
+    "eq7": {
+     "n": 176145,
+     "connected": 1.0
+    },
+    "eq7_side_r": {
+     "n": 31074,
+     "connected": 1.0
+    }
+   },
+   {
+    "prob": 0.99,
+    "r_comm": 0.01,
+    "eq4": {
+     "n": 49021,
+     "connected": 0.846
+    },
+    "eq7": {
+     "n": 774139,
+     "connected": 1.0
+    },
+    "eq7_side_r": {
+     "n": 138156,
+     "connected": 1.0
+    }
+   }
+  ]
+ }
+}

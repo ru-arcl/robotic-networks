@@ -1,0 +1,234 @@
+{
+ "meta": {
+  "experiment": "fig9",
+  "paper": "Fig. 9",
+  "mode": "full",
+  "command": "python scripts/reproduce.py --full --only fig9",
+  "settings": {
+   "trials": 1000
+  },
+  "runtime_s": 46.5,
+  "date": "2026-10-17",
+  "workers": 24,
+  "python": "3.11.6",
+  "numpy": "2.4.3",
+  "scipy": "1.17.1",
+  "cpu": "Intel(R) Core(TM) i9-14900KF"
+ },
+ "results": {
+  "seed": 9,
+  "trials": 1000,
+  "points": [
+   {
+    "r_comm": 0.2,
+    "k": 1,
+    "n": 40,
+    "trials": 1000,
+    "connected": 0.063
+   },
+   {
+    "r_comm": 0.2,
+    "k": 2,
+    "n": 80,
+    "trials": 1000,
+    "connected": 0.788
+   },
+   {
+    "r_comm": 0.2,
+    "k": 3,
+    "n": 121,
+    "trials": 1000,
+    "connected": 0.973
+   },
+   {
+    "r_comm": 0.2,
+    "k": 4,
+    "n": 161,
+    "trials": 1000,
+    "connected": 0.997
+   },
+   {
+    "r_comm": 0.2,
+    "k": 5,
+    "n": 201,
+    "trials": 1000,
+    "connected": 1.0
+   },
+   {
+    "r_comm": 0.2,
+    "k": 6,
+    "n": 241,
+    "trials": 1000,
+    "connected": 1.0
+   },
+   {
+    "r_comm": 0.1,
+    "k": 1,
+    "n": 230,
+    "trials": 1000,
+    "connected": 0.187
+   },
+   {
+    "r_comm": 0.1,
+    "k": 2,
+    "n": 461,
+    "trials": 1000,
+    "connected": 0.943
+   },
+   {
+    "r_comm": 0.1,
+    "k": 3,
+    "n": 691,
+    "trials": 1000,
+    "connected": 0.997
+   },
+   {
+    "r_comm": 0.1,
+    "k": 4,
+    "n": 921,
+    "trials": 1000,
+    "connected": 0.999
+   },
+   {
+    "r_comm": 0.1,
+    "k": 5,
+    "n": 1151,
+    "trials": 1000,
+    "connected": 1.0
+   },
+   {
+    "r_comm": 0.1,
+    "k": 6,
+    "n": 1382,
+    "trials": 1000,
+    "connected": 1.0
+   },
+   {
+    "r_comm": 0.05,
+    "k": 1,
+    "n": 1198,
+    "trials": 1000,
+    "connected": 0.414
+   },
+   {
+    "r_comm": 0.05,
+    "k": 2,
+    "n": 2397,
+    "trials": 1000,
+    "connected": 0.986
+   },
+   {
+    "r_comm": 0.05,
+    "k": 3,
+    "n": 3595,
+    "trials": 1000,
+    "connected": 1.0
+   },
+   {
+    "r_comm": 0.05,
+    "k": 4,
+    "n": 4793,
+    "trials": 1000,
+    "connected": 1.0
+   },
+   {
+    "r_comm": 0.05,
+    "k": 5,
+    "n": 5991,
+    "trials": 1000,
+    "connected": 1.0
+   },
+   {
+    "r_comm": 0.05,
+    "k": 6,
+    "n": 7190,
+    "trials": 1000,
+    "connected": 1.0
+   },
+   {
+    "r_comm": 0.02,
+    "k": 1,
+    "n": 9780,
+    "trials": 1000,
+    "connected": 0.614
+   },
+   {
+    "r_comm": 0.02,
+    "k": 2,
+    "n": 19560,
+    "trials": 1000,
+    "connected": 0.998
+   },
+   {
+    "r_comm": 0.02,
+    "k": 3,
+    "n": 29340,
+    "trials": 1000,
+    "connected": 1.0
+   },
+   {
+    "r_comm": 0.02,
+    "k": 4,
+    "n": 39120,
+    "trials": 1000,
+    "connected": 1.0
+   },
+   {
+    "r_comm": 0.02,
+    "k": 5,
+    "n": 48900,
+    "trials": 1000,
+    "connected": 1.0
+   },
+   {
+    "r_comm": 0.02,
+    "k": 6,
+    "n": 58680,
+    "trials": 1000,
+    "connected": 1.0
+   },
+   {
+    "r_comm": 0.01,
+    "k": 1,
+    "n": 46052,
+    "trials": 1000,
+    "connected": 0.774
+   },
+   {
+    "r_comm": 0.01,
+    "k": 2,
+    "n": 92103,
+    "trials": 1000,
+    "connected": 1.0
+   },
+   {
+    "r_comm": 0.01,
+    "k": 3,
+    "n": 138155,
+    "trials": 1000,
+    "connected": 1.0
+   },
+   {
+    "r_comm": 0.01,
+    "k": 4,
+    "n": 184207,
+    "trials": 1000,
+    "connected": 1.0
+   },
+   {
+    "r_comm": 0.01,
+    "k": 5,
+    "n": 230259,
+    "trials": 1000,
+    "connected": 1.0
+   },
+   {
+    "r_comm": 0.01,
+    "k": 6,
+    "n": 276310,
+    "trials": 1000,
+    "connected": 1.0
+   }
+  ]
+ }
+}

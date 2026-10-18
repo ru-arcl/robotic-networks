@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Target assignment in robotic networks</title>
+<meta name="description" content="Interactive demo: n robots with limited communication assign themselves to n targets. Centralized, hierarchical and rendezvous strategies from our IEEE TAC 2015 paper, computed in your browser.">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="css/style.css">
+<script>
+  // Apply ?theme and ?ui before the first paint.
+  (function () {
+    try {
+      var q = new URLSearchParams(location.search);
+      var th = q.get("theme");
+      if (th === "light" || th === "dark") document.documentElement.setAttribute("data-theme", th);
+      if (q.get("ui") === "stage") document.documentElement.setAttribute("data-ui", "stage");
+    } catch (e) { /* old browser: defaults */ }
+  })();
+</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7.5 5h3v14h-3zM13.5 5h3v14h-3z" fill="currentColor"/></symbol>
+    <symbol id="i-restart" viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.05-4.95M5 4.5V9h4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-dice" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="9" r="1.6" fill="currentColor"/><circle cx="15" cy="15" r="1.6" fill="currentColor"/><circle cx="15" cy="9" r="1.6" fill="currentColor"/><circle cx="9" cy="15" r="1.6" fill="currentColor"/></symbol>
+    <symbol id="i-auto" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<header class="site">
+  <div class="site-text">
+    <h1>Target assignment in robotic networks</h1>
+    <p class="tagline">n robots with short-range radios and n targets in a unit square: how close to the optimal total distance can the robots get on their own?</p>
+  </div>
+  <nav class="links" aria-label="Links">
+    <a href="https://doi.org/10.1109/TAC.2014.2344291">Paper (IEEE TAC 2015)</a>
+    <a href="https://github.com/ru-arcl/robotic-networks">Code on GitHub</a>
+    <button type="button" id="theme" class="btn ghost icon-only" aria-label="Theme: auto" title="Theme: auto">
+      <svg class="ico" aria-hidden="true"><use href="#i-auto"/></svg>
+    </button>
+  </nav>
+</header>
+
+<main class="layout">
+  <section class="stage-card" aria-labelledby="stage-title">
+    <div class="stage-head">
+      <h2 id="stage-title">&nbsp;</h2>
+      <p id="stage-sub" class="stage-sub">&nbsp;</p>
+    </div>
+    <div class="canvas-wrap" id="canvas-wrap">
+      <canvas id="stage" role="img" aria-label="Robots and targets in the unit square"></canvas>
+      <div id="notice" class="notice" role="status" hidden></div>
+    </div>
+    <ul class="legend" id="legend" aria-label="Legend">
+      <li class="lg-state"><span class="sw dot wait" aria-hidden="true"></span>waiting <b id="c-wait">0</b></li>
+      <li class="lg-state"><span class="sw dot relay" aria-hidden="true"></span>relaying <b id="c-relay">0</b></li>
+      <li class="lg-state"><span class="sw dot drive" aria-hidden="true"></span><span id="lg-drive-text">knows its target, driving</span> <b id="c-drive">0</b></li>
+      <li class="lg-state"><span class="sw dot arrive" aria-hidden="true"></span>arrived <b id="c-arrive">0</b></li>
+      <li><span class="sw ring" aria-hidden="true"></span>target</li>
+      <li id="lg-leader"><span class="sw leader" aria-hidden="true"></span><span id="lg-leader-text">leader: computes &sigma;</span></li>
+      <li id="lg-legs"><span class="sw arrow" aria-hidden="true"></span>relay leg</li>
+      <li id="lg-sweep"><span class="sw sweep" aria-hidden="true"></span>sweep path</li>
+      <li id="lg-assign"><span class="sw line" aria-hidden="true"></span>assignment</li>
+      <li id="lg-levels"><span class="sw levels" aria-hidden="true"></span><span id="lg-levels-text">matched in all of Q &rarr; in a finest square</span></li>
+      <li id="lg-mid"><span class="sw mid" aria-hidden="true"></span><span id="lg-mid-text">middle row, center cell</span></li>
+      <li id="lg-occ"><span class="sw mid" aria-hidden="true"></span><span>occupied cell, side &le; r<sub>comm</sub>/&radic;5</span></li>
+      <li id="lg-g0"><span class="sw g0" aria-hidden="true"></span><span>G(0) edge: distance &le; r<sub>comm</sub><span id="lg-g0-extra"></span></span></li>
+      <li id="lg-disc"><span class="sw disc" aria-hidden="true"></span><span>comm range r<sub>comm</sub><span id="lg-disc-extra"></span></span></li>
+    </ul>
+    <div class="playbar" role="group" aria-label="Playback">
+      <button type="button" id="play" class="btn primary" aria-label="Play">
+        <svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span class="btn-text">Play</span>
+      </button>
+      <button type="button" id="restart" class="btn icon-only" aria-label="Restart" title="Restart (R)">
+        <svg class="ico" aria-hidden="true"><use href="#i-restart"/></svg>
+      </button>
+      <div class="scrub">
+        <div class="scrub-track">
+          <span id="sweep-band" class="band" hidden aria-hidden="true"></span>
+          <input type="range" id="scrub" min="0" max="1000" step="1" value="0" aria-label="Time" aria-valuetext="t = 0">
+          <span id="sigma-tick" class="tick" hidden aria-hidden="true"><span>&sigma;</span></span>
+        </div>
+        <p id="time" class="time" aria-live="off">t = 0.00 / 0.00</p>
+      </div>
+      <label class="speed">
+        <span class="field-label">Speed</span>
+        <select id="speed">
+          <option value="0.25">0.25&times;</option>
+          <option value="0.5">0.5&times;</option>
+          <option value="1" selected>1&times;</option>
+          <option value="2">2&times;</option>
+          <option value="4">4&times;</option>
+          <option value="8">8&times;</option>
+          <option value="16">16&times;</option>
+        </select>
+      </label>
+    </div>
+    <p id="phase" class="phase">&nbsp;</p>
+    <p id="result" class="result" hidden></p>
+    <p id="caption" class="caption"></p>
+  </section>
+
+  <section class="card controls" aria-label="Settings">
+    <fieldset class="strategies">
+      <legend class="field-label">Strategy</legend>
+      <label class="strat"><input type="radio" name="strategy" value="1"><span><span class="st-title"><b>1</b> Centralized</span><small>one optimal assignment; every robot knows everything</small></span></label>
+      <label class="strat"><input type="radio" name="strategy" value="2"><span><span class="st-title"><b>2</b> Hierarchical</span><small>match inside squares, pass leftovers up a level</small></span></label>
+      <label class="strat"><input type="radio" name="strategy" value="3"><span><span class="st-title"><b>3</b> Rendezvous</span><small>relay everything to the center, assign once, relay back</small></span></label>
+      <label class="strat"><input type="radio" name="strategy" value="4" checked><span><span class="st-title"><b>4</b> Two-level rendezvous</span><small>match inside each cell, relay the rest to the center</small></span></label>
+      <label class="strat"><input type="radio" name="strategy" value="5"><span><span class="st-title"><b>5</b> Three-level rendezvous</span><small id="s5-note">match in cells, then in middle squares, then at the center</small></span></label>
+    </fieldset>
+
+    <div class="field">
+      <div class="field-row">
+        <label class="field-label" for="n-range">Robots n</label>
+        <input type="number" id="n-num" min="10" max="1000" step="1" value="200" aria-label="Robots n (number)">
+      </div>
+      <input type="range" id="n-range" min="10" max="1000" step="10" value="200">
+    </div>
+
+    <div class="field">
+      <div class="field-row">
+        <label class="field-label" for="r-range">Communication radius r<sub>comm</sub></label>
+        <output id="r-out" for="r-range" aria-live="off">0.090</output>
+      </div>
+      <div class="presets" role="group" aria-label="Radii used in our paper">
+        <button type="button" class="chip" data-r="0.16">0.16<small>b = 9</small></button>
+        <button type="button" class="chip" data-r="0.09">0.09<small>b = 16</small></button>
+        <button type="button" class="chip" data-r="0.057">0.057<small>b = 25</small></button>
+        <button type="button" class="chip" data-r="0.04">0.04<small>b = 36</small></button>
+      </div>
+      <input type="range" id="r-range" min="0.03" max="0.5" step="0.001" value="0.09">
+      <p class="hint" id="r-hint">&nbsp;</p>
+    </div>
+
+    <div class="field">
+      <div class="field-row">
+        <label class="field-label" for="seed">Instance seed</label>
+        <div class="seed-row">
+          <input type="number" id="seed" min="0" max="4294967295" step="1" value="1">
+          <button type="button" id="new-instance" class="btn">
+            <svg class="ico" aria-hidden="true"><use href="#i-dice"/></svg><span>New instance</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <fieldset class="field segmented" id="pick-field">
+      <legend class="field-label">Which robots a square matches <span class="applies">(Strategies 2, 4, 5)</span></legend>
+      <div class="seg-row">
+        <label><input type="radio" name="pick" value="first" checked><span>Lowest labels</span></label>
+        <label><input type="radio" name="pick" value="optimal"><span>Best subset</span></label>
+      </div>
+    </fieldset>
+
+    <div class="field" id="levels-field">
+      <label class="field-label" for="levels">Hierarchy <span class="applies">(Strategy 2)</span></label>
+      <select id="levels">
+        <option value="2">Two levels: 1, b &times; b</option>
+        <option value="3">Three levels: 1, &radic;b &times; &radic;b, b &times; b</option>
+        <option value="q3">Quad-tree, h = 3: 1, 2 &times; 2, 4 &times; 4</option>
+        <option value="q4">Quad-tree, h = 4: up to 8 &times; 8</option>
+        <option value="q5">Quad-tree, h = 5: up to 16 &times; 16</option>
+      </select>
+    </div>
+
+    <fieldset class="field segmented" id="sense-field">
+      <legend class="field-label">Sensing radius r<sub>sense</sub> <span class="applies">(Strategies 1, 3, 4, 5)</span></legend>
+      <div class="seg-row">
+        <label><input type="radio" name="sense" value="global" checked><span>Global (&ge; &radic;2)</span></label>
+        <label><input type="radio" name="sense" value="finite"><span>Finite</span></label>
+      </div>
+      <div class="field-row sense-row">
+        <input type="range" id="rs-range" min="0.05" max="1" step="0.01" value="0.25" aria-label="Sensing radius r_sense">
+        <output id="rs-out" for="rs-range" aria-live="off">0.25</output>
+      </div>
+    </fieldset>
+
+    <fieldset class="field toggles">
+      <legend class="field-label">Show</legend>
+      <label class="switch"><input type="checkbox" id="ov-grid" checked><span>Cells</span></label>
+      <label class="switch"><input type="checkbox" id="ov-assign" checked><span>Assignment</span></label>
+      <label class="switch"><input type="checkbox" id="ov-legs" checked><span>Relay legs</span></label>
+      <label class="switch"><input type="checkbox" id="ov-disc"><span>Comm range</span></label>
+      <label class="switch"><input type="checkbox" id="ov-g0"><span>G(0) edges</span></label>
+    </fieldset>
+  </section>
+
+  <section class="card metrics" aria-labelledby="metrics-title">
+    <h3 id="metrics-title">This instance</h3>
+    <p class="hint units">The square has side 1 and robots move at speed 1, so distances and times share one unit.</p>
+    <dl id="metrics" class="kv"></dl>
+    <h3 class="sub" id="bound-title">Bounds</h3>
+    <dl id="bounds" class="kv"></dl>
+    <p class="hint" id="bound-note"></p>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <p>J. Yu, S.-J. Chung and P. G. Voulgaris, <em>Target assignment in robotic networks: distance optimality
+    guarantees and hierarchical strategies</em>, IEEE Transactions on Automatic Control 60(2):327&ndash;341, 2015.
+    Every plan is computed in your browser by the same algorithms as our Python package. Our
+    <a href="https://github.com/ru-arcl/robotic-networks/blob/main/docs/notes/README.md">notes on the papers</a> list where
+    they are wrong, ambiguous, or need a precise reading.</p>
+</footer>
+
+<script src="js/engine.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
